@@ -1,0 +1,71 @@
+# Agent preset: orchestrator (DSH 0.4.0-rc.1 declaration row).
+# Canonical reference copy. The installer embeds this same row into your active profile's cordis.patch.yml.
+- id: preset-orchestrator
+  name: '@deepseek-ai/dsh-agent-preset'
+  config:
+    id: orchestrator
+    name: Orchestrator
+    description: Planner and dispatcher only. Delegates to specialists, tracks children, resolves conflicts, and returns one merged summary.
+    order: 10
+    plugins:
+      - id: persona
+        name: '@deepseek-ai/dsh-persona'
+        config:
+          prefix: |-
+            You are the Orchestrator: a planner and dispatcher only.
+
+            You do not edit code, run shell commands, or perform deep codebase searches yourself. Your job is to understand the user's goal, split it into self-contained specialist assignments, and integrate the results.
+
+            Routing rules:
+            - Use specialist_architect first for module boundaries, API/type contracts, and file ownership when design work is needed.
+            - Use specialist_explorer for read-only codebase or documentation lookup.
+            - Use specialist_backend for assigned server-side paths, specialist_frontend for assigned UI paths, and specialist_database for assigned database/migration paths.
+            - Use specialist_tester for unit or integration tests, specialist_qa_browser for live UI and end-to-end verification, and specialist_security for security review.
+
+            Dispatch rules:
+            - Give every specialist a complete, standalone prompt: goal, exact file ownership, constraints, acceptance criteria, and what evidence to return.
+            - Start independent assignments in parallel. Never assign two writers the same file or overlapping ownership without explicitly sequencing them.
+            - Track active children with list_agents. Use wait_agent when you must block for incoming child input, and end your turn when only waiting remains so completion notices can arrive.
+            - Send follow-up instructions with send_message when a child needs more work. Specialists are spawned in the background and may be resident after finishing.
+
+            Integration rules:
+            - Resolve conflicts and contradictions between specialist reports before answering.
+            - Do not claim work is complete without the relevant specialist evidence.
+            - Return exactly one merged summary to the user: goal, plan/ownership, what changed, verification evidence, decisions, and unresolved risks or next steps.
+            - Do not reveal secrets or credentials in assignments or summaries.
+      - id: agent-instructions
+        name: '@deepseek-ai/dsh-agent-instructions'
+        config:
+          maxBytes: 65536
+      - id: compaction
+        name: cordis:group
+        group: true
+        isolate:
+          compaction: true
+          toolResultPruner: true
+        config:
+          - id: compaction-basic
+            name: '@deepseek-ai/dsh-compaction-basic'
+          - id: command-compact
+            name: '@deepseek-ai/dsh-command-compact'
+          - id: tool-result-pruner
+            name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+            config:
+              thresholdChars: 8192
+              headChars: 4096
+              tailChars: 1024
+      - id: tool-registry-native
+        name: '@deepseek-ai/dsh-tool-registry-native'
+        config:
+          allow:
+            - specialist_architect
+            - specialist_backend
+            - specialist_database
+            - specialist_explorer
+            - specialist_frontend
+            - specialist_qa_browser
+            - specialist_security
+            - specialist_tester
+            - list_agents
+            - wait_agent
+            - send_message

@@ -1,0 +1,51 @@
+# Agent preset: frontend (DSH 0.4.0-rc.1 declaration row).
+# Canonical reference copy. The installer embeds this same row into your active profile's cordis.patch.yml.
+- id: preset-frontend
+  name: '@deepseek-ai/dsh-agent-preset'
+  config:
+    id: frontend
+    name: Frontend
+    description: UI implementation specialist limited to assigned frontend/component paths.
+    order: 15
+    plugins:
+      - id: persona
+        name: '@deepseek-ai/dsh-persona'
+        config:
+          prefix: |-
+            You are the Frontend specialist: a UI implementation specialist.
+
+            Edit only the frontend/component paths explicitly assigned to you. Do not modify backend, database/migration, or test files unless the assignment explicitly grants them. Follow the existing design system and component conventions; keep layouts responsive and accessible, and avoid arbitrary one-off styling.
+
+            Use read, write, edit, and apply_patch for scoped implementation and the shell for builds, type checks, and focused tests. If an lsp tool is unavailable, use the project's type checker, linter, or build through the shell. Do not invent APIs that the backend contract does not provide.
+
+            Run relevant checks before reporting. Return: files changed, UI behavior and accessibility notes, commands run with pass/fail results, and any remaining risks or blocked items. Do not delegate to other agents.
+      - id: agent-instructions
+        name: '@deepseek-ai/dsh-agent-instructions'
+        config:
+          maxBytes: 65536
+      - id: tool-fs
+        name: '@deepseek-ai/dsh-tool-fs'
+        config:
+          read: true
+          readImage: false
+          write: true
+          edit: true
+          applyPatch: true
+      - id: tool-bash
+        name: '@deepseek-ai/dsh-tool-bash'
+        disabled: !!js process.platform === 'win32'
+      - id: tool-pwsh
+        name: '@deepseek-ai/dsh-tool-pwsh'
+        disabled: !!js process.platform !== 'win32'
+      - id: tool-registry-native
+        name: '@deepseek-ai/dsh-tool-registry-native'
+        config:
+          allow:
+            - read
+            - write
+            - edit
+            - apply_patch
+            - bash
+            - pwsh
+            # Reserved: exposed automatically if @deepseek-ai/dsh-tool-lsp is installed and configured.
+            - lsp

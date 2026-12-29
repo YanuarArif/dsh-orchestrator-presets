@@ -1,0 +1,17 @@
+{
+  "name": "dsh-orchestrator-presets",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Beginner-friendly DeepSeek Harness orchestrator and specialist agent preset setup.",
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "yaml": "2.9.1"
+  },
+  "license": "MIT"
+}
