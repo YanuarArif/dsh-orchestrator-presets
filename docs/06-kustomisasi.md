@@ -123,6 +123,8 @@ Misalkan Anda ingin menambah `specialist_devops`. Di `cordis.patch.yml`, tambahk
 
 Salin kerangka preset yang ada (misalnya backend) dan ubah `id`, `name`, `description`, `order`, persona, plugin, serta allowlist. Pastikan `config.id` unik dan hanya memakai huruf kecil, angka, serta tanda hubung.
 
+> Preset baru juga wajib memuat paragraf keselamatan C: yang sama persis seperti preset lain. Cuplikan berikut menandai letaknya; salin paragraf lengkapnya dari preset yang sudah ada, jangan hanya menulis `[salin ...]` di bawah.
+
 ```yaml
     - id: preset-devops
       name: '@deepseek-ai/dsh-agent-preset'
@@ -136,6 +138,8 @@ Salin kerangka preset yang ada (misalnya backend) dan ubah `id`, `name`, `descri
             name: '@deepseek-ai/dsh-persona'
             config:
               prefix: |-
+                [salin paragraf keselamatan C: lengkap dari preset lain di sini]
+
                 You are the DevOps specialist...
           - id: tool-fs
             name: '@deepseek-ai/dsh-tool-fs'

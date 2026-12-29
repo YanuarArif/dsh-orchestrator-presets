@@ -40,6 +40,10 @@ Ya. Jangan pernah menaruh data pribadi, kredensial, atau kode proprietary di iss
 
 Bisa. Tulis tugas dalam bahasa Indonesia; agent akan merespons sesuai bahasa permintaan. Persona internal memakai bahasa Inggris agar konsisten, tetapi prompt dapat berbahasa Indonesia.
 
+## Apakah agen boleh membaca atau mengubah file di C: tanpa izin?
+
+Tidak. Orchestrator dan seluruh delapan spesialis memuat aturan wajib: *“DILARANG KERAS MEMBACA DAN MENGUBAH FILE SYSTEM OPERASI (C:) TANPA IJIN USER, WALAUPUN DI MODE FULL ACCESS. JIKA BERADA DI MODE FULL ACCESS DAN ADA OPTION UNTUK MENGUBAH FILE SYSTEM OPERASI (C:) HARUS MINTA IJIN USER DULU.”* Agen harus meminta izin user terlebih dahulu, termasuk saat mode Full access menawarkan opsi untuk mengubah file system C:.
+
 ## Bagaimana cara mengganti default ke Standard lagi?
 
 Buka **Settings → Agent presets** lalu pilih default lain, atau ubah `default: orchestrator` menjadi `default: standard` di `cordis.patch.yml` lalu restart. Jika pilihan UI mengalahkan patch, ubah lewat UI. Lihat [Kustomisasi](06-kustomisasi.md).

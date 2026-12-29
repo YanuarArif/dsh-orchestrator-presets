@@ -161,6 +161,7 @@ Detail lengkap ada di [Konsep dasar](docs/01-konsep-dasar.md).
 
 ## Keamanan dan batasan penting
 
+- **Aturan wajib file system C:** Orchestrator dan seluruh delapan spesialis memuat aturan verbatim: *“DILARANG KERAS MEMBACA DAN MENGUBAH FILE SYSTEM OPERASI (C:) TANPA IJIN USER, WALAUPUN DI MODE FULL ACCESS. JIKA BERADA DI MODE FULL ACCESS DAN ADA OPTION UNTUK MENGUBAH FILE SYSTEM OPERASI (C:) HARUS MINTA IJIN USER DULU.”* Aturan ini juga melarang mendelegasikan operasi C: yang terlarang ke agent lain.
 - **Read-only pada alat file, bukan sandbox penuh.** QA Browser dan beberapa peran read-only masih memakai shell untuk menjalankan tes; shell secara teknis bisa menulis. Instruksi peran melarang mengubah source, tetapi tetap gunakan pengaturan permission DSH dengan bijak.
 - **`lsp` belum tersedia** karena paket `@deepseek-ai/dsh-tool-lsp` tidak terpasang di runtime Desktop `0.4.0-rc.1`. Allowlist backend/frontend sudah menyiapkan nama `lsp` agar otomatis terpakai jika paket itu dipasang.
 - **Playwright browser-use tidak terpasang.** QA Browser memakai `cua_run_code` (Computer Use) untuk verifikasi GUI live jika fitur itu aktif, dan shell untuk menjalankan E2E runner proyek.

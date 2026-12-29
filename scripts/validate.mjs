@@ -32,6 +32,7 @@ const READ_ONLY_PRESETS = new Set(['architect', 'explorer', 'security', 'qa-brow
 const SHELL_PRESETS = new Set(['backend', 'database', 'frontend', 'qa-browser', 'tester']);
 const EDIT_PRESETS = new Set(['backend', 'database', 'frontend', 'tester']);
 const LEGACY_KEYS = ['backgroundMode', 'enableRunInBackground', 'modelSelectionSettings'];
+const C_DRIVE_RULE = 'DILARANG KERAS MEMBACA DAN MENGUBAH FILE SYSTEM OPERASI (C:) TANPA IJIN USER, WALAUPUN DI MODE FULL ACCESS. JIKA BERADA DI MODE FULL ACCESS DAN ADA OPTION UNTUK MENGUBAH FILE SYSTEM OPERASI (C:) HARUS MINTA IJIN USER DULU';
 const ALLOWED_ORCHESTRATOR = [
   ...Object.values(SPECIALIST_TOOLS), 'list_agents', 'wait_agent', 'send_message',
 ];
@@ -267,6 +268,10 @@ for (const id of PRESET_IDS) {
   const allow = Array.isArray(registry?.config?.allow) ? registry.config.allow : [];
 
   check(typeof persona?.config?.prefix === 'string' && persona.config.prefix.trim().length > 40, `Preset ${id}: persona prefix wajib dan cukup deskriptif.`);
+  check(
+    typeof persona?.config?.prefix === 'string' && persona.config.prefix.includes(C_DRIVE_RULE),
+    `Preset ${id}: aturan keselamatan C: wajib ada verbatim di persona.`,
+  );
   check(Boolean(registry), `Preset ${id}: harus punya satu tool-registry-native.`);
 
   if (id === 'orchestrator') {

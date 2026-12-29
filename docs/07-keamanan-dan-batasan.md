@@ -18,6 +18,7 @@ Dokumen ini menjelaskan apa yang benar-benar dibatasi oleh setup dan apa yang ha
 
 Poin penting:
 
+- **Aturan wajib file system operasi (C:):** semua preset (Orchestrator dan delapan spesialis) memuat aturan: *“DILARANG KERAS MEMBACA DAN MENGUBAH FILE SYSTEM OPERASI (C:) TANPA IJIN USER, WALAUPUN DI MODE FULL ACCESS. JIKA BERADA DI MODE FULL ACCESS DAN ADA OPTION UNTUK MENGUBAH FILE SYSTEM OPERASI (C:) HARUS MINTA IJIN USER DULU.”* Agen tidak boleh membaca atau mengubah file/direktori C: tanpa izin eksplisit user, juga tidak boleh mendelegasikan operasi C: yang terlarang ke agent lain.
 - **Allowlist tool** mencegah tool tertentu terlihat oleh model. Ini berguna, tetapi bukan batas keamanan OS.
 - **Shell** memberi kemampuan luas. Pada Backend, Database, Frontend, Tester, dan QA Browser, aturan “hanya path tertentu” dan “jangan ubah source” ditegakkan lewat **instruksi persona dan prompt Orchestrator**, bukan isolasi filesystem per preset.
 - **Aturan proyek tidak menambah izin.** `AGENTS.md` dan `.agents/AGENTS.md` adalah panduan, bukan plugin. Orchestrator meminta `specialist_explorer` mengekstrak aturan lalu mengirim hanya slice yang relevan ke tiap spesialis; aturan proyek tidak dapat melonggarkan allowlist atau mengalahkan batas peran. Delapan spesialis sengaja tidak auto-load `AGENTS.md`.
