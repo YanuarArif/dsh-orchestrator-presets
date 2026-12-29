@@ -16,6 +16,10 @@ Tidak otomatis. Orchestrator memilih spesialis yang relevan dengan tugas. `maxAc
 
 Model memutuskan sendiri kapan memanggil tool. Tugas sederhana bisa dijawab langsung. Tulis instruksi delegasi yang eksplisit dan sebutkan peran yang diinginkan. Lihat [Cara mentrigger Orchestrator](05-cara-mentrigger.md).
 
+## Apakah spesialis membaca `AGENTS.md` sendiri?
+
+Tidak. Delapan preset spesialis sengaja tidak memasang `@deepseek-ai/dsh-agent-instructions`, sehingga tidak auto-load `AGENTS.md`. Sebelum delegasi pertama, Orchestrator meminta `specialist_explorer` membaca `AGENTS.md` di root proyek dan `.agents/AGENTS.md`, lalu Orchestrator mengirim potongan aturan yang relevan ke masing-masing spesialis. Ini mencegah aturan untuk peran lain ikut memengaruhi atau berbenturan dengan aturan bawaan spesialis.
+
 ## Apakah `.agent-presets` di `DSH_HOME` sudah cukup?
 
 Tidak pada DSH `0.4.0-rc.1`. Registry tidak memindai folder itu. Baris preset yang aktif ada di `cordis.patch.yml` (blok yang ditambahkan installer). File di `.agent-presets` adalah salinan referensi. Baca [Konsep dasar](01-konsep-dasar.md#kenapa-agent-presets-saja-tidak-cukup).

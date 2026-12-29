@@ -54,6 +54,15 @@ Ini paling sering bukan bug: model memilih menjawab langsung.
 5. Untuk tugas kecil, wajar jika hanya satu specialist yang dipanggil. Untuk memaksa peran tertentu, sebut nama tool-nya secara eksplisit.
 6. Jika tool mengembalikan error `unknown agent preset`, preset tujuan tidak termuat. Jalankan validator lalu restart DSH.
 
+## Aturan proyek tidak terbaca atau salah dibagikan ke spesialis
+
+1. Minta Orchestrator menampilkan file aturan yang dibaca dan inventaris aturan per peran. Prosedur wajibnya: `specialist_explorer` membaca `AGENTS.md` root proyek dan `.agents/AGENTS.md`.
+2. Jika file berada di lokasi lain, sebutkan path-nya di prompt; `.agents/agents.md` juga dapat diminta bila itu nama file proyek Anda.
+3. Periksa bahwa Orchestrator mengirim bagian “Project rules relevant to you” pada prompt spesialis, bukan menyuruh spesialis membaca seluruh `AGENTS.md`.
+4. Jika ada dua aturan yang bertentangan, minta Orchestrator menyelesaikannya dan mengikuti batas peran yang lebih ketat. Aturan proyek tidak boleh melonggarkan allowlist tool.
+5. Pastikan preset spesialis tidak kembali memasang plugin `agent-instructions`; hanya Orchestrator yang boleh memuatnya.
+6. Setelah mengubah preset, restart total DSH dan buat sesi baru.
+
 ## Tool `specialist_*` tidak ditemukan atau error
 
 - Pastikan baris `tool-subagent-*` ada di blok insert patch dan tidak ada id ganda.

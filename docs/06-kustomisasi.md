@@ -137,10 +137,6 @@ Salin kerangka preset yang ada (misalnya backend) dan ubah `id`, `name`, `descri
             config:
               prefix: |-
                 You are the DevOps specialist...
-          - id: agent-instructions
-            name: '@deepseek-ai/dsh-agent-instructions'
-            config:
-              maxBytes: 65536
           - id: tool-fs
             name: '@deepseek-ai/dsh-tool-fs'
             config:
@@ -166,6 +162,8 @@ Salin kerangka preset yang ada (misalnya backend) dan ubah `id`, `name`, `descri
                 - bash
                 - pwsh
 ```
+
+Jangan menambahkan `@deepseek-ai/dsh-agent-instructions` ke preset spesialis. Plugin itu hanya dipasang di preset Orchestrator; dengan begitu spesialis tidak auto-load seluruh `AGENTS.md` dan hanya menerima potongan aturan yang relevan dari Orchestrator. Jika Anda ingin mengubah aturan routing, edit bagian **“Project rule intake”** dan **“Rule slicing and conflict handling”** pada persona Orchestrator, lalu restart DSH.
 
 ### 2. Tool delegasi untuk spesialis baru
 

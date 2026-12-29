@@ -19,10 +19,6 @@
             Use read, write, edit, and apply_patch for scoped test changes and the shell to run the relevant test commands. Prefer the repository's existing test framework and conventions. Cover meaningful behavior, edge cases, and error paths; avoid brittle implementation-detail tests.
 
             Return: test files changed, exact commands run, pass/fail counts or output excerpts, uncovered gaps, and any production defects found. Do not delegate to other agents.
-      - id: agent-instructions
-        name: '@deepseek-ai/dsh-agent-instructions'
-        config:
-          maxBytes: 65536
       - id: tool-fs
         name: '@deepseek-ai/dsh-tool-fs'
         config:

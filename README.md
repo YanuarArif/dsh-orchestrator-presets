@@ -13,6 +13,7 @@ Cocok untuk pemula: Anda cukup menjalankan satu skrip, atau mengikuti langkah ma
 - **Satu pintu masuk:** sesi baru memakai preset **Orchestrator** sebagai default.
 - **Delapan spesialis** dengan pembatasan alat (tool) dan instruksi peran masing-masing.
 - **Delegasi paralel:** Orchestrator bisa memulai beberapa spesialis sekaligus, memantau dengan `list_agents`, menunggu dengan `wait_agent`, dan berkomunikasi lewat `send_message`.
+- **Routing aturan proyek:** sebelum delegasi pertama, Orchestrator meminta `specialist_explorer` membaca `AGENTS.md` root dan `.agents/AGENTS.md`, lalu hanya mengirim potongan aturan yang relevan ke tiap spesialis. Spesialis tidak memuat `AGENTS.md` secara otomatis.
 - **Batas aman dasar:** arsitek, explorer, QA browser, dan security hanya mendapat alat file read-only; backend/frontend/database/tester mendapat akses edit sesuai peran.
 - **Dokumentasi bahasa Indonesia** dari konsep dasar sampai troubleshooting.
 - **Installer Windows & macOS/Linux**, plus validator otomatis untuk memastikan konfigurasi tidak rusak.
@@ -37,9 +38,10 @@ flowchart TD
 Alur kerjanya:
 
 1. Anda membuat **New Session** dan menulis tugas seperti biasa.
-2. Orchestrator memecah tugas dan memanggil tool `specialist_*` yang relevan.
-3. Setiap spesialis bekerja di sesi anak dengan alat yang sudah dibatasi.
-4. Orchestrator menunggu hasil, menyelesaikan konflik, lalu memberi **satu ringkasan akhir**.
+2. Sebelum delegasi pertama, Orchestrator meminta `specialist_explorer` membaca `AGENTS.md` di root proyek dan `.agents/AGENTS.md`, lalu mengembalikan inventaris aturan per peran.
+3. Orchestrator memilah aturan tersebut, menyelesaikan aturan yang bentrok, dan memanggil `specialist_*` dengan **potongan aturan yang relevan** untuk masing-masing.
+4. Setiap spesialis bekerja di sesi anak dengan alat yang sudah dibatasi dan slice aturan dari Orchestrator.
+5. Orchestrator menunggu hasil, menyelesaikan konflik, lalu memberi **satu ringkasan akhir**.
 
 ## Isi repositori
 

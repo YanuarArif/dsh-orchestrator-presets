@@ -267,10 +267,17 @@ for (const id of PRESET_IDS) {
   const allow = Array.isArray(registry?.config?.allow) ? registry.config.allow : [];
 
   check(typeof persona?.config?.prefix === 'string' && persona.config.prefix.trim().length > 40, `Preset ${id}: persona prefix wajib dan cukup deskriptif.`);
-  check(plugins.some(plugin => plugin.name === '@deepseek-ai/dsh-agent-instructions'), `Preset ${id}: plugin agent-instructions wajib ada.`);
   check(Boolean(registry), `Preset ${id}: harus punya satu tool-registry-native.`);
 
   if (id === 'orchestrator') {
+    check(
+      plugins.some(plugin => plugin.name === '@deepseek-ai/dsh-agent-instructions'),
+      'Orchestrator: plugin agent-instructions wajib ada untuk memuat aturan workspace.',
+    );
+    const personaText = persona?.config?.prefix ?? '';
+    for (const required of ['specialist_explorer', 'AGENTS.md', '.agents/AGENTS.md', 'Project rules relevant to you', 'Do not forward the entire file']) {
+      check(personaText.includes(required), `Orchestrator: persona harus memuat aturan routing "${required}".`);
+    }
     check(equal(allow, ALLOWED_ORCHESTRATOR), 'Orchestrator: allow list harus tepat specialist_* + list_agents/wait_agent/send_message.');
     check(!fsTool, 'Orchestrator: tidak boleh punya tool-fs.');
     for (const forbidden of ['read', 'write', 'edit', 'glob', 'grep', 'web_search', 'web_fetch', 'bash', 'pwsh']) {
@@ -279,6 +286,10 @@ for (const id of PRESET_IDS) {
     continue;
   }
 
+  check(
+    !plugins.some(plugin => plugin.name === '@deepseek-ai/dsh-agent-instructions'),
+    `Preset ${id}: agent-instructions tidak boleh dipasang; spesialis hanya menerima slice aturan dari Orchestrator.`,
+  );
   check(Boolean(fsTool), `Preset ${id}: tool-fs wajib ada.`);
   if (READ_ONLY_PRESETS.has(id)) {
     const fsCfg = fsTool?.config ?? {};

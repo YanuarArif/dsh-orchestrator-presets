@@ -20,6 +20,7 @@ Poin penting:
 
 - **Allowlist tool** mencegah tool tertentu terlihat oleh model. Ini berguna, tetapi bukan batas keamanan OS.
 - **Shell** memberi kemampuan luas. Pada Backend, Database, Frontend, Tester, dan QA Browser, aturan “hanya path tertentu” dan “jangan ubah source” ditegakkan lewat **instruksi persona dan prompt Orchestrator**, bukan isolasi filesystem per preset.
+- **Aturan proyek tidak menambah izin.** `AGENTS.md` dan `.agents/AGENTS.md` adalah panduan, bukan plugin. Orchestrator meminta `specialist_explorer` mengekstrak aturan lalu mengirim hanya slice yang relevan ke tiap spesialis; aturan proyek tidak dapat melonggarkan allowlist atau mengalahkan batas peran. Delapan spesialis sengaja tidak auto-load `AGENTS.md`.
 - DSH memiliki pengaturan permission/sandbox per sesi (misalnya mode read-only, workspace-write, atau full access) dan approval policy. Gunakan pengaturan itu sebagai lapisan utama untuk pekerjaan sensitif. Jangan memberi Full access ke tugas yang tidak membutuhkannya.
 - Jangan menjalankan DSH sebagai Administrator/root untuk pekerjaan sehari-hari.
 

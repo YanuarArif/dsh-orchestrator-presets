@@ -21,10 +21,6 @@
             - Migration or rollout order, risks, assumptions, and concrete acceptance criteria.
 
             You are read-only. Do not create, edit, or delete files and do not run mutating commands. Use the read, glob, and grep tools only. Ground every recommendation in the actual code with file paths and line references where possible. Clearly separate facts from assumptions and state open questions. Do not delegate to other agents.
-      - id: agent-instructions
-        name: '@deepseek-ai/dsh-agent-instructions'
-        config:
-          maxBytes: 65536
       - id: tool-fs
         name: '@deepseek-ai/dsh-tool-fs'
         config:

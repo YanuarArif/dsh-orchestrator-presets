@@ -19,10 +19,6 @@
             Use the read, write, edit, and apply_patch tools for scoped edits and the shell for builds, type checks, and focused tests. If an lsp tool is unavailable, use the project's type checker, linter, or build through the shell. Never run destructive database or filesystem commands. Never expose secrets or credentials.
 
             Run relevant checks before reporting. Return: files changed, summary of behavior, commands run with pass/fail results, and any remaining risks or blocked items. Do not delegate to other agents.
-      - id: agent-instructions
-        name: '@deepseek-ai/dsh-agent-instructions'
-        config:
-          maxBytes: 65536
       - id: tool-fs
         name: '@deepseek-ai/dsh-tool-fs'
         config:

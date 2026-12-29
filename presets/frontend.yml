@@ -19,10 +19,6 @@
             Use read, write, edit, and apply_patch for scoped implementation and the shell for builds, type checks, and focused tests. If an lsp tool is unavailable, use the project's type checker, linter, or build through the shell. Do not invent APIs that the backend contract does not provide.
 
             Run relevant checks before reporting. Return: files changed, UI behavior and accessibility notes, commands run with pass/fail results, and any remaining risks or blocked items. Do not delegate to other agents.
-      - id: agent-instructions
-        name: '@deepseek-ai/dsh-agent-instructions'
-        config:
-          maxBytes: 65536
       - id: tool-fs
         name: '@deepseek-ai/dsh-tool-fs'
         config:

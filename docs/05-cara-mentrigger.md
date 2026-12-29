@@ -10,9 +10,22 @@ Setelah restart, Anda tidak perlu menjalankan perintah khusus. Trigger dilakukan
    - Kartu **Orchestrator** bertanda **New task default**.
 3. Klik **New Session**.
 4. Tulis tugas seperti biasa. Karena preset default adalah Orchestrator, sesi baru langsung memakai peran ini.
-5. Kirim pesan. Orchestrator akan memanggil tool `specialist_*` sesuai kebutuhan.
+5. Kirim pesan. Sebelum delegasi pertama, Orchestrator meminta `specialist_explorer` membaca `AGENTS.md` root proyek dan `.agents/AGENTS.md`, lalu mengembalikan inventaris aturan per peran.
+6. Orchestrator memilah aturan itu dan memanggil tool `specialist_*` dengan tugas plus potongan aturan yang relevan untuk masing-masing.
 
 Tidak ada slash command `/orchestrator`. Orchestrator adalah **agent preset default**, dan `specialist_*` adalah **tool** yang dipanggil model.
+
+## Yang terjadi sebelum delegasi pertama
+
+1. Orchestrator meminta `specialist_explorer` membaca:
+   - `AGENTS.md` di root proyek;
+   - `.agents/AGENTS.md` di root proyek (atau `.agents/agents.md` bila nama itu yang ada).
+2. Explorer mengembalikan daftar file yang dibaca dan inventaris aturan yang dikelompokkan per spesialis, termasuk aturan lintas peran.
+3. Orchestrator memilah aturan: spesialis backend hanya mendapat aturan backend dan aturan lintas peran yang relevan; frontend hanya aturan frontend; demikian seterusnya.
+4. Jika ada aturan yang bentrok dengan batas peran spesialis, Orchestrator mengikuti batas yang lebih ketat dan melaporkan konfliknya.
+5. Spesialis **tidak** auto-load `AGENTS.md`; mereka mengikuti bagian “Project rules relevant to you” yang dikirim Orchestrator.
+
+Jika ingin melihat prosesnya, tambahkan dalam prompt: “Tampilkan juga file aturan yang dibaca dan ringkasan pembagian aturan per spesialis.”
 
 ## Contoh prompt untuk memulai delegasi
 

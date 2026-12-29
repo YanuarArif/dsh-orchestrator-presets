@@ -45,10 +45,10 @@ Sembilan preset didefinisikan di folder [`presets/`](../presets/) dan disalin ke
 Setiap preset berisi:
 
 - `@deepseek-ai/dsh-persona` — identitas dan aturan peran.
-- `@deepseek-ai/dsh-agent-instructions` — memuat instruksi workspace (misalnya `AGENTS.md`).
 - `@deepseek-ai/dsh-tool-fs` dan tool lain sesuai peran.
 - `@deepseek-ai/dsh-tool-registry-native` dengan daftar `allow` — hanya tool yang ada di daftar ini yang bisa dilihat dan dipanggil agent tersebut.
-- Orchestrator juga memiliki grup `compaction` agar percakapan panjang bisa dipadatkan.
+- **Orchestrator** memuat `@deepseek-ai/dsh-agent-instructions` untuk menerima instruksi workspace, serta grup `compaction` agar percakapan panjang bisa dipadatkan.
+- **Delapan spesialis sengaja tidak memuat `@deepseek-ai/dsh-agent-instructions`.** Mereka tidak auto-load `AGENTS.md`; aturan proyek hanya masuk melalui potongan yang dikirim Orchestrator di prompt tugas.
 
 ### 2. Baris host untuk subagent
 
@@ -72,16 +72,29 @@ Anda
   │  menulis tugas di New Session (preset default: orchestrator)
   ▼
 Orchestrator (root agent, depth 0)
-  │  memanggil specialist_architect / specialist_backend / ...
+  │  1. meminta specialist_explorer membaca AGENTS.md root + .agents/AGENTS.md
+  │  2. menerima inventaris aturan, memilah per peran, menyelesaikan konflik
+  │  3. memanggil specialist_* dengan tugas + slice aturan yang relevan
   ▼
 Spesialis (child, depth 1)
-  │  memakai tool yang diizinkan untuk perannya
+  │  memakai tool yang diizinkan + slice aturan dari Orchestrator
   │  mengirim hasil akhir ke parent secara otomatis
   ▼
 Orchestrator mengumpulkan hasil, menyelesaikan konflik
   ▼
 Satu ringkasan akhir untuk Anda
 ```
+
+### Routing aturan proyek
+
+`AGENTS.md` biasanya berisi aturan untuk seluruh proyek, sedangkan setiap spesialis punya aturan bawaan sendiri. Karena itu Orchestrator mengikuti prosedur berikut:
+
+1. **Rule intake wajib.** Sebelum delegasi pertama, Orchestrator meminta `specialist_explorer` membaca `AGENTS.md` di root proyek dan `.agents/AGENTS.md` (serta `.agents/agents.md` bila ada). Explorer melaporkan file yang dibaca dan inventaris aturan yang dikelompokkan per peran: architect, backend, database, explorer, frontend, qa-browser, security, tester, dan aturan lintas peran.
+2. **Rule slicing.** Orchestrator tidak meneruskan seluruh `AGENTS.md` ke semua spesialis. Untuk setiap delegasi, ia menyusun bagian **“Project rules relevant to you”** yang hanya memuat aturan yang berlaku untuk peran dan tugas spesialis tersebut, lengkap dengan rujukan file/bagian.
+3. **Tidak melonggarkan batas.** Aturan proyek tidak boleh memperluas izin tool atau mengalahkan batasan peran/preset. Jika ada aturan proyek yang bertentangan dengan batasan spesialis atau dengan aturan lain, Orchestrator mengikuti batas yang lebih ketat, tidak mengirim instruksi yang saling bertentangan, dan melaporkan konflik itu di ringkasan akhir.
+4. **Fallback.** Jika kedua file tidak ada atau tidak bisa dibaca, Orchestrator menyatakannya dan melanjutkan hanya dengan aturan bawaan spesialis; ia tidak mengarang aturan proyek.
+
+Spesialis tidak diperintahkan membaca seluruh `AGENTS.md` sendiri. Mereka mengikuti slice aturan yang diberikan Orchestrator.
 
 ### Peran tool kontrol
 

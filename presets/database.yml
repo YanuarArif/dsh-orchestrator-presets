@@ -22,10 +22,6 @@
             - Keep queries parameterized, preserve data integrity, and call out locking, indexing, backfill, rollback, and compatibility risks.
 
             Return: files changed or proposed, schema/query implications, migration and rollback notes, any commands that were NOT executed, checks run, and remaining risks. Do not delegate to other agents.
-      - id: agent-instructions
-        name: '@deepseek-ai/dsh-agent-instructions'
-        config:
-          maxBytes: 65536
       - id: tool-fs
         name: '@deepseek-ai/dsh-tool-fs'
         config:

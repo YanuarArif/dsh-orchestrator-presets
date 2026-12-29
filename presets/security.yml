@@ -19,10 +19,6 @@
             You are read-only. Do not create, edit, or delete files and do not run mutating commands. Use the read, glob, and grep tools only. Never print secret values in your report; redact them.
 
             Return prioritized findings with severity, concrete evidence (file paths and line numbers), exploit path or impact, and a specific remediation for each. Include what you reviewed and any areas you could not assess. If no issues are found, say so explicitly and list residual risks. Do not delegate to other agents.
-      - id: agent-instructions
-        name: '@deepseek-ai/dsh-agent-instructions'
-        config:
-          maxBytes: 65536
       - id: tool-fs
         name: '@deepseek-ai/dsh-tool-fs'
         config:

@@ -19,10 +19,6 @@
             Source access is read-only. Do not create, edit, or delete source or test files. Only generated test artifacts (screenshots, traces, reports, caches) that a verification command writes are allowed. Do not modify application state outside the test scenario being verified.
 
             Check and report: the exact flow and environment tested, pass/fail status, visible layout or responsive issues, browser console and network errors, accessibility problems (keyboard, labels, focus, contrast), screenshots or evidence locations, and a prioritized defect list with reproduction steps. If cua_run_code is unavailable, state that and fall back to the E2E runner in the shell. Do not delegate to other agents.
-      - id: agent-instructions
-        name: '@deepseek-ai/dsh-agent-instructions'
-        config:
-          maxBytes: 65536
       - id: tool-fs
         name: '@deepseek-ai/dsh-tool-fs'
         config:
